@@ -96,3 +96,9 @@ The owner: "branding and name is in. .peelriot is out." with his Figma file (key
 - Not a git repo, so no topics; visibility is his call if it becomes one.
 
 **01:52 addendum.** His ask: "put that in figma too?" The README is now a board in his Figma file (key `5glgRdfsXPqIAJkdmb74q0`, frame "kuttr — README", node `44:2`, right of the brand kit): editable text and his own wordmark vector, with the recorded screenshots, a three-frame filmstrip and the flow diagram as images. Figma shows only a GIF's first frame on canvas, hence the filmstrip.
+
+**09:31 addendum (2026-11-12).** The owner looked for the repo on GitHub; there was none. On his "Yes, private":
+- `git init`, first commit of 83 files, pushed to the private repo `rustyorb/kuttr` (branch `main`). 20 topics set, none a language or framework.
+- Kept out by `.gitignore`: `research/vendor/` (GCC installers, 343 MB), `research/gcc-driver-unpacked/`, `research/*.pdf`, build output, the venv. The bundled `Manual_bengal_en.pdf` is in the repo because the app serves it at `/manual`; it is GCC's document, so take it out before the repo ever goes public.
+- The owner's name is out of `CLAUDE.md` and `HANDOFF.md` ("the owner"). Sweep for names, machine paths and keys was clean.
+- Verified: visibility PRIVATE, README renders through the GitHub API with all eight local images present.
