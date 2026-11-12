@@ -1,0 +1,16 @@
+{
+  "timeUtc": "20261106T203131Z",
+  "queue": "PEELRIOT - GCC Bengal BN-60",
+  "mode": "frame",
+  "widthMm": 40,
+  "heightMm": 20,
+  "hpgl": "PA;\nPU;\nPU1200,400;\nPU1200,2000,400,2000,400,400,1200,400;\nPU;\nPU0,0;\n",
+  "status": "queued",
+  "automaticRetries": 0,
+  "jobId": 2,
+  "bytes": 70,
+  "message": "Sent to the Windows queue. Confirm completion at the cutter; Windows does not report blade progress.",
+  "queueObservation": "Cleared without Windows printer status flags",
+  "physicalObservation": "User reports no movement; also reports a separate user-submitted job produced no movement",
+  "commissioned": false
+}

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-label="How a design travels from a file to the blade: import, one geometry in millimetres, prepare, send by id, cutter">
+  <style>
+    .lab{font:500 13px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.5px;fill:#ff5a00}
+    .ttl{font:600 21px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#f2ede2}
+    .txt{font:400 14px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#9b9b93}
+    .mono{font:400 13px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#9b9b93}
+    .box{fill:#1a1a19;stroke:#333330}
+    .wire{stroke:#333330;stroke-width:1.5;fill:none}
+    .blade{stroke:#ff5a00;stroke-width:2;fill:none;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:cut 7s linear infinite}
+    .dot{fill:#ff5a00;animation:run 7s linear infinite}
+    @keyframes cut{0%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}
+    @keyframes run{0%{transform:translateX(0);opacity:0}5%{opacity:1}65%{opacity:1}70%,100%{transform:translateX(912px);opacity:0}}
+    @media (prefers-reduced-motion:reduce){.blade{animation:none;stroke-dashoffset:0}.dot{animation:none;opacity:0}}
+  </style>
+  <rect width="1200" height="430" fill="#111111"/>
+  <g stroke="#1a1a19"><path d="M0 50H1200M0 100H1200M0 150H1200M0 200H1200M0 250H1200M0 300H1200M0 350H1200M0 400H1200"/><path d="M100 0V430M200 0V430M300 0V430M400 0V430M500 0V430M600 0V430M700 0V430M800 0V430M900 0V430M1000 0V430M1100 0V430"/></g>
+
+  <text x="40" y="44" class="lab">FROM A FILE TO THE BLADE</text>
+  <line x1="40" y1="58" x2="1160" y2="58" stroke="#ff5a00" stroke-opacity=".35"/>
+
+  <g>
+    <rect class="box" x="40" y="96" width="200" height="150"/>
+    <text x="58" y="124" class="lab">01 / IMPORT</text>
+    <text x="58" y="158" class="ttl">Your artwork</text>
+    <text x="58" y="184" class="txt">SVG · PDF · AI · DXF · PLT</text>
+    <text x="58" y="206" class="txt">traced PNG / JPG / WebP</text>
+    <text x="58" y="228" class="txt">lettering from any font</text>
+  </g>
+  <g>
+    <rect class="box" x="280" y="96" width="200" height="150"/>
+    <text x="298" y="124" class="lab">02 / ONE GEOMETRY</text>
+    <text x="298" y="158" class="ttl">mm polylines</text>
+    <text x="298" y="184" class="txt">curves flattened once,</text>
+    <text x="298" y="206" class="txt">0.025 mm tolerance,</text>
+    <text x="298" y="228" class="txt">text always outlined</text>
+  </g>
+  <g>
+    <rect class="box" x="520" y="96" width="200" height="150"/>
+    <text x="538" y="124" class="lab">03 / PREPARE</text>
+    <text x="538" y="158" class="ttl">HP-GL job</text>
+    <text x="538" y="184" class="txt">bounds checked, inner</text>
+    <text x="538" y="206" class="txt">contours first, origin</text>
+    <text x="538" y="228" class="txt">lower-right, 40 units/mm</text>
+  </g>
+  <g>
+    <rect class="box" x="760" y="96" width="200" height="150"/>
+    <text x="778" y="124" class="lab">04 / SEND BY ID</text>
+    <text x="778" y="158" class="ttl">RAW queue</text>
+    <text x="778" y="184" class="txt">stored bytes only, once;</text>
+    <text x="778" y="206" class="txt">GCC queue or nothing;</text>
+    <text x="778" y="228" class="txt">dead port is refused</text>
+  </g>
+  <g>
+    <rect x="1000" y="96" width="160" height="150" fill="#1a1a19" stroke="#ff5a00"/>
+    <text x="1018" y="124" class="lab">05 / CUT</text>
+    <text x="1018" y="158" class="ttl">BN-60</text>
+    <text x="1018" y="184" class="txt">PA · PU · PD</text>
+    <text x="1018" y="206" class="txt">FS grams</text>
+    <text x="1018" y="228" class="txt">VS mm/s</text>
+  </g>
+  <path class="wire" d="M240 171H280M480 171H520M720 171H760M960 171H1000"/>
+  <path d="M274 166l6 5-6 5M514 166l6 5-6 5M754 166l6 5-6 5M994 166l6 5-6 5" stroke="#9b9b93" fill="none"/>
+  <circle class="dot" cx="140" cy="171" r="5"/>
+
+  <text x="40" y="296" class="lab">THE PATH THE BLADE TAKES</text>
+  <g transform="translate(60 312) scale(2.5)">
+    <path class="blade" pathLength="1" vector-effect="non-scaling-stroke" d="M108.946 18.8893L106.699 29.0403C106.536 29.8081 106.635 30.3444 106.997 30.6493C107.358 30.9546 108.134 31.1072 109.323 31.1072C109.907 31.1072 110.665 31.0984 111.598 31.081C112.531 31.0639 113.184 31.0461 113.557 31.0287L112.193 38.9036C111.33 38.9733 110.169 39.0213 108.711 39.0475C107.253 39.0736 105.766 39.0867 104.25 39.0867C99.4909 39.0867 96.1551 38.4065 94.2422 37.046C92.3294 35.6856 91.6879 33.5664 92.3177 30.6886L94.9225 18.8893H88.9585L90.7081 10.9882H96.6667L98.3012 3.58426H112.333L110.694 10.9882H124.209L125.844 3.58426H139.875L138.237 10.9882H145.649L143.864 18.8893H136.488L134.242 29.0403C134.078 29.8081 134.178 30.3444 134.539 30.6493C134.901 30.9546 135.676 31.1072 136.866 31.1072C137.449 31.1072 138.207 31.0984 139.14 31.081C140.074 31.0639 140.727 31.0461 141.1 31.0287L139.735 38.9036C138.872 38.9733 137.712 39.0213 136.254 39.0475C134.796 39.0736 133.309 39.0867 131.792 39.0867C127.034 39.0867 123.698 38.4065 121.785 37.046C119.872 35.6856 119.231 33.5664 119.86 30.6886L122.465 18.8893H108.946ZM73.3114 10.9882L87.3079 10.9882L81.1144 38.982H67.4329L68.5071 33.9185C67.3193 35.1835 65.9836 36.3089 64.4586 37.2553C61.9859 38.7902 58.895 39.5576 55.186 39.5576C52.4333 39.5576 50.2114 39.1084 48.5201 38.2102C46.8288 37.312 45.6742 36.0478 45.056 34.4167C44.4378 32.7859 44.3736 30.8716 44.8635 28.674L48.7826 10.9882H62.779L59.3849 26.3717C59.0817 27.7674 59.3032 28.8485 60.0497 29.6159C60.7962 30.3837 61.9976 30.767 63.6538 30.767C64.7735 30.767 65.7591 30.593 66.6106 30.2438C67.462 29.895 68.1735 29.3673 68.745 28.661C69.3165 27.9546 69.7189 27.0781 69.9522 26.0316L73.3114 10.9882ZM45.6635 10.9882L15.7588 31.191L14.0314 38.9821H0L8.6428 0H22.6743L18.202 20.1712H18.4053L29.8475 10.9882H45.6635ZM144.394 38.9821L150.622 10.9882H164.199L163.044 16.1422H163.219C164.316 14.2237 165.674 12.8719 167.296 12.0871C168.917 11.3022 170.952 10.9097 173.402 10.9097C174.055 10.9097 174.661 10.9188 175.221 10.9359C175.781 10.9534 176.341 10.9795 176.901 11.0144L175.011 19.5172C174.498 19.4649 173.734 19.43 172.719 19.4126C171.705 19.3955 170.766 19.3864 169.903 19.3864C168.48 19.3864 167.179 19.6262 166.001 20.1058C164.823 20.5859 163.837 21.2701 163.044 22.1596C162.251 23.0491 161.726 24.0956 161.47 25.2991L158.426 38.982L144.394 38.9821ZM20.13 30.5808L30.5807 23.5206L39.8549 38.9821H25.007L20.13 30.5808Z"/>
+  </g>
+  <text x="660" y="336" class="mono">PA;PU;FS75;VS300;</text>
+  <text x="660" y="358" class="mono">PU3600,3600;PD3600,2800,2800,2800,2800,3600,3600,3600;PU;</text>
+  <text x="660" y="388" class="txt">Only motion, pressure and speed are sent. Blade offset is never touched.</text>
+</svg>

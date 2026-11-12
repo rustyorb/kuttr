@@ -1,0 +1,5 @@
+﻿Microsoft PnP Utility
+
+Restarting device:         USB\VID_0000&PID_0002\5&BE65D1A&0&7
+Device restarted successfully.
+

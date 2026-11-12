@@ -1,0 +1,57 @@
+{
+  "format": "kuttr",
+  "version": 1,
+  "name": "First pen test - 40 x 20 mm",
+  "width": 60,
+  "height": 60,
+  "material": "paper",
+  "mirror": false,
+  "weedBox": false,
+  "swapAxes": true,
+  "objects": [
+    {
+      "id": "pen-test-40x20",
+      "name": "40 x 20 mm pen test",
+      "kind": "shape",
+      "width": 40,
+      "height": 20,
+      "x": 10,
+      "y": 30,
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              10
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              0,
+              20
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    }
+  ]
+}

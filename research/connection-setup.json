@@ -1,0 +1,12 @@
+﻿{
+    "status":  "error",
+    "queue":  "PEELRIOT - GCC Bengal BN-60",
+    "driver":  "Generic / Text Only",
+    "time":  "2026-11-09T15:34:22.5232887-05:00",
+    "commandsSent":  false,
+    "device":  "USB\\VID_0F0B\u0026PID_002A\\6\u00261FA74EB7\u00260\u00266",
+    "port":  "USB003",
+    "driverInf":  "C:\\Windows\\System32\\DriverStore\\FileRepository\\prnge001.inf_amd64_c9bde63301aec628\\prnge001.inf",
+    "catalogSignature":  "Valid",
+    "message":  "A queue with this name already points to a different port or driver. It was left unchanged."
+}

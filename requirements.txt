@@ -1,0 +1,9 @@
+svgelements==1.9.6
+fonttools==4.68.0
+Pillow==13.0.0
+opencv-python-headless==5.0.0.93
+shapely==2.2.0
+pymupdf==2.1
+ezdxf==1.4.5
+pywebview==6.2.1
+pyserial==3.5

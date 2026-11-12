@@ -1,0 +1,11 @@
+{
+  "timeUtc": "2026-11-06T21:10:16.251243+00:00",
+  "device": "USB\\VID_0F0B&PID_002A\\5&be65d1a&0&8",
+  "port": "USB002",
+  "motionCommandsSent": false,
+  "queries": [],
+  "openError": {
+    "code": 2,
+    "message": "The system cannot find the file specified."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-06T21:20:44.516181+00:00",
+  "queue": "PEELRIOT - GCC Bengal BN-60",
+  "port": "USB002",
+  "device": "USB\\VID_0F0B&PID_002A\\5&BE65D1A&0&7",
+  "usbPrintChild": "USBPRINT\\UNKNOWNPRINTER\\6&666F155&0&USB002",
+  "file": "test-jobs\\letter-blade-up-10mm.plt",
+  "mode": "blade-up",
+  "physicalObservation": "pending",
+  "submission": {
+    "status": "queued",
+    "jobId": 5,
+    "bytes": 65,
+    "message": "Sent to the Windows queue. Confirm completion at the cutter; Windows does not report blade progress."
+  }
+}

@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="App icon &#194;&#183; 32 px" clip-path="url(#clip0_0_9)">
+<path id="Rounded_icon_background" d="M0 25.25V6.75C0 3.0375 3.0375 0 6.75 0H25.25C28.9625 0 32 3.0375 32 6.75V25.25C32 28.9625 28.9625 32 25.25 32H6.75C3.0375 32 0 28.9625 0 25.25Z" fill="#F2EDE2"/>
+<g id="kuttr_blade_monogram">
+<path id="Vector" d="M24.3205 11.8557H18.5567L14.3869 16.3315H14.3128L15.9426 6.5H10.8292L7.67951 25.5H12.7929L13.4224 21.7026L24.3205 11.8557Z" fill="#121310"/>
+<path id="Vector_2" d="M15.0153 21.4052L16.7926 25.5H22.2036L18.8238 17.964L15.0153 21.4052Z" fill="#FF5A00"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_9">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

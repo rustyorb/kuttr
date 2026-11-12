@@ -1,0 +1,57 @@
+{
+  "format": "kuttr",
+  "version": 1,
+  "name": "Letter paper - 20 x 12 mm check",
+  "width": 215.9,
+  "height": 279.4,
+  "material": "paper",
+  "mirror": false,
+  "weedBox": false,
+  "swapAxes": true,
+  "objects": [
+    {
+      "id": "letter-check-20x12",
+      "name": "20 x 12 mm test",
+      "kind": "shape",
+      "width": 20,
+      "height": 12,
+      "x": 10,
+      "y": 257.4,
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    }
+  ]
+}

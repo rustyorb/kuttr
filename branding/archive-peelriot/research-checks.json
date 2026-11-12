@@ -1,0 +1,144 @@
+{
+  "checked_utc": "2026-11-06T19:32:37.675156+00:00",
+  "domains": [
+    {
+      "domain": "peelriot.com",
+      "status": 200,
+      "result": "registration returned",
+      "source": "https://rdap.verisign.com/com/v1/domain/peelriot.com"
+    },
+    {
+      "domain": "peelriot.app",
+      "status": 404,
+      "result": "no registration returned",
+      "source": "https://pubapi.registry.google/rdap/domain/peelriot.app"
+    },
+    {
+      "domain": "kissrig.com",
+      "status": 404,
+      "result": "no registration returned",
+      "source": "https://rdap.verisign.com/com/v1/domain/kissrig.com"
+    },
+    {
+      "domain": "kissrig.app",
+      "status": 404,
+      "result": "no registration returned",
+      "source": "https://pubapi.registry.google/rdap/domain/kissrig.app"
+    },
+    {
+      "domain": "softfang.com",
+      "status": 200,
+      "result": "registration returned",
+      "source": "https://rdap.verisign.com/com/v1/domain/softfang.com"
+    },
+    {
+      "domain": "softfang.app",
+      "status": 404,
+      "result": "no registration returned",
+      "source": "https://pubapi.registry.google/rdap/domain/softfang.app"
+    },
+    {
+      "domain": "plotwake.com",
+      "status": 404,
+      "result": "no registration returned",
+      "source": "https://rdap.verisign.com/com/v1/domain/plotwake.com"
+    },
+    {
+      "domain": "plotwake.app",
+      "status": 404,
+      "result": "no registration returned",
+      "source": "https://pubapi.registry.google/rdap/domain/plotwake.app"
+    },
+    {
+      "domain": "scutch.com",
+      "status": 200,
+      "result": "registration returned",
+      "source": "https://rdap.verisign.com/com/v1/domain/scutch.com"
+    },
+    {
+      "domain": "scutch.app",
+      "status": 404,
+      "result": "no registration returned",
+      "source": "https://pubapi.registry.google/rdap/domain/scutch.app"
+    }
+  ],
+  "packages": [
+    {
+      "package": "peelriot",
+      "registry": "npm",
+      "status": 404,
+      "source": "https://registry.npmjs.org/peelriot"
+    },
+    {
+      "package": "kissrig",
+      "registry": "npm",
+      "status": 404,
+      "source": "https://registry.npmjs.org/kissrig"
+    },
+    {
+      "package": "softfang",
+      "registry": "npm",
+      "status": 404,
+      "source": "https://registry.npmjs.org/softfang"
+    },
+    {
+      "package": "plotwake",
+      "registry": "npm",
+      "status": 404,
+      "source": "https://registry.npmjs.org/plotwake"
+    },
+    {
+      "package": "scutch",
+      "registry": "npm",
+      "status": 404,
+      "source": "https://registry.npmjs.org/scutch"
+    }
+  ],
+  "scope": "Preliminary exact registration checks. An RDAP 404 is not a registrar availability or trademark determination.",
+  "github": [
+    {
+      "name": "peelriot",
+      "source": "https://api.github.com/search/repositories?q=peelriot+in:name&per_page=20",
+      "matching_count": 0,
+      "repository_names": []
+    },
+    {
+      "name": "kissrig",
+      "source": "https://api.github.com/search/repositories?q=kissrig+in:name&per_page=20",
+      "matching_count": 0,
+      "repository_names": []
+    },
+    {
+      "name": "softfang",
+      "source": "https://api.github.com/search/repositories?q=softfang+in:name&per_page=20",
+      "matching_count": 0,
+      "repository_names": []
+    },
+    {
+      "name": "plotwake",
+      "source": "https://api.github.com/search/repositories?q=plotwake+in:name&per_page=20",
+      "matching_count": 1,
+      "repository_names": [
+        "matt-warchol/plotwake"
+      ]
+    },
+    {
+      "name": "scutch",
+      "source": "https://api.github.com/search/repositories?q=scutch+in:name&per_page=20",
+      "matching_count": 11,
+      "repository_names": [
+        "huhui/osgScutcheon",
+        "shelyshely/ScutChessFramework",
+        "ischwarz3/ScutchUI",
+        "w450434204/SCUTChat",
+        "Scutcho/Scutch-Bot",
+        "scutch/FirstProject",
+        "Edward1759/scutchy-files",
+        "Field-To-Fabric/flax-scutcher",
+        "GITenberg/A-Blot-in-the-Scutcheon_2880",
+        "GITenberg/A-Blot-on-the-Scutcheon_34164",
+        "GITenberg/The-Blot-on-the-Kaiser-s-Scutcheon_22821"
+      ]
+    }
+  ]
+}

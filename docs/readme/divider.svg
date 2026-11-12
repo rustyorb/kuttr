@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="1200" height="28" role="img" aria-label="divider">
+  <line x1="0" y1="14" x2="548" y2="14" stroke="#333330" stroke-width="1"/>
+  <line x1="652" y1="14" x2="1200" y2="14" stroke="#333330" stroke-width="1"/>
+  <line x1="548" y1="14" x2="586" y2="14" stroke="#ff5a00" stroke-width="1"/>
+  <line x1="614" y1="14" x2="652" y2="14" stroke="#ff5a00" stroke-width="1"/>
+  <path d="M592 22 L600 6 L608 22 Z" fill="#ff5a00"/>
+  <path d="M574 10v8M570 14h8M626 10v8M622 14h8" stroke="#9b9b93" stroke-width="1"/>
+</svg>
