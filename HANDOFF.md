@@ -6,7 +6,7 @@ Written before a PC restart. Read `CLAUDE.md` first (commands, architecture, sen
 
 - Source and the packaged build agree: `dist\PEELRIOT\PEELRIOT.exe` was built **15:53** from the current source. The owner opens **one icon**, `PEELRIOT.lnk`, which runs that exe. Any later source change needs a rebuild, and the rebuild fails while the exe is open (`tasklist | findstr PEELRIOT`).
 - 67 tests pass (`python -m pytest tests` from the venv, ~9 s). `tests/frozen_check.py`, which also imports PDF, DXF and HP-GL, outlines text in all three plus SVG, and runs a two-colour trace, passes against the 15:53 exe.
-- Not a git repository. `.gitignore` is ready if that changes.
+- Git repository since 2026-11-12: private GitHub repo `rustyorb/kuttr`, branch `main` (see the last addendum).
 - Cutter: GCC Bengal BN-60 on queue **PEELRIOT - GCC Bengal BN-60** (Generic / Text Only, RAW). Its port is whatever `USB00n` Windows gave the current device instance (USB002 at 15:50, after USB002 → USB003 → USB002 during the cable trouble below). The owner has cut vinyl with it today and reported **75 g / 300 mm/s as "the money spot, perfect cutting"**, which confirms inline `FS` and `VS` work. Commissioning is done on real material; only the formal pen test (handedness, measured size) is outstanding.
 - **His USB cable is faulty**: "i touch the cable barely and its connecting and disconnecting." Replacing it is his; the app now survives the port moves it causes.
 
