@@ -22,3 +22,5 @@ button:hover,button.quiet:hover,.tool-grid button:hover,.transform-buttons butto
 .project input,.project input:hover,.project input:focus{border-color:transparent}
 .object-row{border-color:transparent}.object-row.selected{border-color:var(--edge-full)}
 .library-grid{background:#1c1c1b;gap:0}.library-grid button{box-shadow:inset -1px -1px 0 #a84210}.library-grid p{background:transparent}
+/* The title and its close button stay in view however far a tall dialog is scrolled (the owner, 2026-11-13: the cut dialog had no way to close after sending). */
+.dialog-head{position:sticky;top:-30px;z-index:3;margin:-30px -30px 24px;padding:30px 30px 14px;background:#232220;border-bottom:1px solid transparent}dialog .dialog-head button{border:1px solid var(--edge);padding:6px}

@@ -144,3 +144,16 @@ Changes made the same afternoon (`bengal/devices.py`, `/api/repair`, the connect
 ## 2026-11-12 — file locations
 
 No hardware was touched. The vendor files this log names by bare file name (`Profile1.xml`, `GCC Bengal BN-60.svg`, `scpro2-01490.exe`, the WinPlotCalc zip, `manual-extracted.txt`) were moved from the project root to `research/vendor/`. Earlier entries are left as written.
+
+### Per-square pressure matrix: no visible difference — 2026-11-13, 15:48
+
+First job from the 0.4.0 build. The stored job (history id `20261113-154828-532bbf`, 26 paths, 5,371 bytes) began `PA;PU;FS82;VS350;` and carried `FS72;`, `FS92;`, `FS102;` and `FS62;` before the squares for those pressures, with `FS82;` restored between them and at the end. The user's report: all five squares "peeled off fine", and on the backing paper the 102 g square and the 62 g square "look the same".
+
+What this does and does not show:
+- The commands were in the bytes handed to the queue. That is read from the stored job, not assumed.
+- It does **not** show that the firmware applied them. A 62 to 102 g spread may sit inside the range this vinyl tolerates, or the firmware may ignore `FS` once cutting has begun, or it may ignore inline `FS` altogether and cut at its saved force.
+- It also weakens the 2026-11-09 entry above. "Pressure and speed confirmed" rested on a cut that looked right at `FS75;`, after a cut at the saved force had gone into the backing. The note written that same day said the two readings "were not separated". They still are not: no cut so far has shown two different inline `FS` values producing two different results.
+
+The experiment that separates the three cases, agreed as the next step:
+1. One job, wide spread: the matrix from 20 to 140 g. If the 20 g square does not cut through and the 140 g square scores the backing, `FS` is honoured between paths.
+2. If all squares again look alike: a single test square sent alone with the job pressure set to 20 g. If that cuts through like the rest, inline `FS` is not honoured at all and force is whatever VLCD stored (default 80 g); the dot-command route recorded on 2026-11-09 (`.C1;...`) would then be the only software way to set it, and it is not implemented. If it does not cut through, `FS` works at the start of a job only, and the matrix should be sent as one job per pressure with the operator starting each.
