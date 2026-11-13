@@ -5,11 +5,11 @@
 <p align="center">
 A local Windows desktop workshop for the <strong>GCC Bengal BN-60</strong> vinyl cutter.<br>
 Import, trace, lay out, preview, cut. No account, no subscription, no dongle, no cloud.<br>
-Version 0.2.0. Commissioned on real vinyl.
+Version 0.4.0. Commissioned on real vinyl.
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-0.2.0-ff5a00?style=for-the-badge&labelColor=111111" alt="version 0.2.0">
+<img src="https://img.shields.io/badge/version-0.4.0-ff5a00?style=for-the-badge&labelColor=111111" alt="version 0.4.0">
 <img src="https://img.shields.io/badge/cutter-GCC%20Bengal%20BN--60-f2ede2?style=for-the-badge&labelColor=111111" alt="cutter: GCC Bengal BN-60">
 <img src="https://img.shields.io/badge/output-HP--GL%20over%20RAW-9b9b93?style=for-the-badge&labelColor=111111" alt="output: HP-GL over a RAW queue">
 <img src="https://img.shields.io/badge/runs-local%20only-ff5a00?style=for-the-badge&labelColor=111111" alt="runs local only">
@@ -105,9 +105,29 @@ PU0,0;
 - Trace PNG/JPG/WebP artwork: automatic or manual threshold, dark / light / opaque source (PNG transparency is detected), edge softening, speck removal, and 2–6 color layers that arrive as separate aligned objects with the background left uncut.
 - Outline lettering using installed Windows fonts. Size, position, rotate, flip, and duplicate artwork.
 - Text inside imported files becomes cut outlines: PDF lettering from the PDF's own fonts, SVG and DXF text from the closest installed font, with every substitution named.
-- Line, square, circle and star shapes. A line is a single open cut: Width is its length, the rotate handle sets its angle.
-- Repeat selections in rows and columns; weld overlapping closed outlines while preserving letter counters.
-- Mirror heat-transfer jobs, add a weeding border, and check cut paths in an animated preview.
+- Lettering stays editable: double-click it to change the words, the typeface or the spacing, and bend it along an arc (arch or smile, up to a full circle) with a live preview.
+- A shape library with real dimensions: line, rectangle with a corner radius, ellipse, polygon, star, heart, arrow and ring. A line is a single open cut: Width is its length, the rotate handle sets its angle.
+- Shape tools: weld, subtract, intersect and exclude; offset to draw a sticker outline, a shadow layer or an inset (a line grows into a stroke); break apart into separate pieces (letters keep their counters) and combine; simplify to drop needless points; hatch fill for pen drawings.
+- Arrange: align and distribute, group, lock, solo, duplicate, copy and paste, edges and centers that snap with guide lines, and **Pack**, which pushes everything against the origin corner to save vinyl.
+- Paste a picture or SVG straight from the clipboard, and drop several files at once.
+- Repeat selections in rows and columns.
+- Mirror heat-transfer jobs, add a weeding border with optional weeding lines (placed only in bands no artwork touches), and check cut paths in an animated preview.
+- Registration marks for layered vinyl: three small squares that cut with every color layer so the layers line up when stacked.
+- Pressure and speed remembered per material, a vinyl-length and cutting-time estimate before every job, and a history of what was sent.
+- **Artwork library**: 18,533 ready-made silhouettes from seven openly licensed packs (Game-icons.net, Material Design Icons, Font Awesome Free, Bootstrap Icons, Phosphor, Tabler, Maki), searchable by word, added at 60 mm. Each pack keeps its publisher's licence inside it; `python -I tools/fetch_library.py` downloads them again from the publishers. **My artwork** is your own shelf in the same window: add files (SVG, PDF, AI, EPS, DXF, PLT), add a whole folder, drop files on the window, or save whatever is selected on the sheet.
+- **Preflight** before every cut: duplicate paths removed, self-crossing shapes, pieces under 1 mm, needlessly dense outlines and very sharp corners are named in plain words. The preview shows cut and travel distance, and the exact HP-GL that will be sent can be read in the dialog.
+- **Cut order** you choose: nearest piece next (default), steady strips up the vinyl, smallest first, or the order of the list. Every order cuts a contour before the one that contains it.
+- **Passes** (1–5) and **overcut** (0–3 mm) per job; an object can carry its **own pressure and speed**.
+- **Calibrate**: a test matrix of small shapes each cut at its own pressure and speed (click the one that weeded best and it becomes the material's setting), a 100 mm size check that corrects every later job, and a fine-detail test.
+- **Nest** by real outlines on a 1 mm raster, with quarter turns, so pieces tuck into each other; **remnants** remember the used part of a sheet and later jobs nest around it.
+- **Panels** for artwork wider or longer than the cutter, equal in size, with an overlap, cut one at a time.
+- Perforation, stencil bridges, closing open lines, and point editing (move, add, remove) on objects up to 600 points.
+- A weeding box around each object or group instead of one around everything; a box that would cut through artwork is refused.
+- **QR codes**, and **names and numbers** from a pasted list or CSV, one object per row.
+- SVG fills arrive as color layers. EPS opens when Ghostscript is installed.
+- **Job history that keeps the job**: open the design as it was sent, save its `.plt`, or send it again from any path onward after a stoppage, with a fresh confirmation. Vinyl used, cost at your price per metre, and metres cut on the current blade.
+- **Console**: the manual's procedure for every button on the cutter's own panel, plus what software can do (trace the sheet edge blade-up, add a test cut, repeat the last job, repair the connection).
+- A watch folder that drops new artwork onto the sheet, and `kuttr.exe --convert art.svg --output art.plt` for cut files and a preflight report without the window.
 - Undo/redo, local autosave, editable `.kuttr` project files (older `.peelriot` and `.bengal` projects still open), SVG export, and HP-GL `.plt` export.
 - Detect the GCC/Bengal printer queue and say honestly whether the cutter is behind its USB port right now: connected, moved to another port (one-click **Repair connection**), or not on USB at all. Submit an explicitly reviewed job as RAW HP-GL to the selected GCC queue; when nothing is behind the port the job is refused, not queued.
 - Blade-up boundary jobs and a 40 × 20 mm asymmetric pen-test shape.
@@ -123,11 +143,11 @@ PU0,0;
 - Dimensions are in millimetres. Width/height stay proportional unless the lock is toggled.
 - X/Y positions in the editor are measured from the upper-left of the sheet. The machine origin is the **lower-right** corner of the sheet as you face the cutter (observed on the BN-60, 2026-11-09): set ORIGIN at the lower-right of the area you entered. The generator converts the coordinates for the cutter.
 - Scroll on the sheet to zoom at the cursor; drag an empty part of the sheet to pan. The toolbar buttons and the + / − / 0 keys zoom in, zoom out and fit.
-- Ctrl+Z: undo; Ctrl+Y or Ctrl+Shift+Z: redo; Ctrl+A: select all; Ctrl+D: copies; Delete: remove selection; H: hide or show the selection; arrows: move 1 mm; Shift+arrows: 10 mm.
+- Ctrl+Z: undo; Ctrl+Y or Ctrl+Shift+Z: redo; Ctrl+A: select all; Ctrl+D: duplicate; Ctrl+C / Ctrl+V: copy, paste; Ctrl+G: group (with Shift, ungroup); Delete: remove selection; H: hide or show the selection (Shift+H shows everything); S: solo; L: lock; [ and ]: send back, bring forward; F2: rename; arrows: move 1 mm; Shift+arrows: 10 mm. Hold Alt while dragging to turn snapping off. **All shortcuts** under the sheet lists them in the app.
 - The eye on each object row hides it from the cut (it stays on the sheet, faded). Hidden objects are left out of the job, the exports and the margin check. With two or more colours on the sheet, chips above the list cut one colour at a time.
 - HTV selection enables mirroring. The canvas and the final job both show the mirrored result.
 - Width is the edge along the front of the machine, inside the pinch rollers. Length is how far the vinyl travels. **⇄ Swap** exchanges them when the material was entered the other way round.
-- Blade offset uses the machine's existing setting. Blade pressure and speed are optional: empty keeps the cutter's values, a number is sent with the job as `FS` (grams) or `VS` (mm/s). Material selection is a label/mirroring convenience, not a preset.
+- Blade offset uses the machine's existing setting. Blade pressure and speed are optional: empty keeps the cutter's values, a number is sent with the job as `FS` (grams) or `VS` (mm/s). **Remember for this material** saves the pair; choosing that material later sets them again.
 
 </details>
 

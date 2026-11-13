@@ -31,7 +31,7 @@ with sync_playwright() as p:
     page.locator('#undo').click()
     expect(page.locator('#objectWidth')).to_have_value('100')
     page.locator('#addShape').click()
-    page.locator('[data-shape="circle"]').click()
+    page.locator('[data-shape="ellipse"]').click();page.locator('#createShape').click()
     expect(page.locator('#objectCount')).to_have_text('3')
     page.locator('#objectX').fill('50');page.locator('#objectX').press('Tab')
     page.locator('#objectY').fill('30');page.locator('#objectY').press('Tab')

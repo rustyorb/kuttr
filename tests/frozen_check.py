@@ -53,6 +53,17 @@ try:
     paths=[{**p,'points':[[x+10,y+10] for x,y in p['points']]} for p in art['paths']]
     job=api('prepare',{'paths':paths,'width':100,'height':100})
     assert 'PD' in job['hpgl']
+    assert abs(api('offset',{'groups':[paths],'distance':2,'join':'mitre'})['width']-44)<.01
+    assert api('hatch',{'groups':[paths],'spacing':2,'angle':30})['paths'] and len(api('split',{'paths':paths+[{'points':[[70,70],[80,70],[80,80]],'closed':True}]})['objects'])==2
+    assert api('text',{'text':'kuttr','font':font['id'],'height':30,'bend':120})['height']>31
+    assert api('prepare',{'paths':paths+[{**p,'points':[[x,y+40] for x,y in p['points']]} for p in paths],'width':100,'height':100,'weedBox':True,'weedLines':'h'})['weedLines']==1
+    assert api('settings')=={'presets':{}} or 'presets' in api('settings')
+    assert isinstance(api('history'),list)
+    library=api('library');assert len(library['packs'])>=5 and sum(len(v) for v in library['items'].values())>10000
+    with urllib.request.urlopen('http://127.0.0.1:8767/library/font-awesome/dragon.svg') as r:assert b'<svg' in r.read()
+    assert api('qr',{'text':'kuttr','size':30})['width']==30
+    assert api('nest',{'parts':[[paths]],'width':100,'height':100})['used']<=30
+    assert api('prepare',{'paths':paths,'width':100,'height':100,'order':'travel','passes':2,'overcut':1,'dedupe':True,'preflight':True})['passes']==2
     assert isinstance(api('devices')['printers'],list)
     with urllib.request.urlopen('http://127.0.0.1:8767/') as r:assert b'<title>kuttr</title>' in r.read()
     print('PASS: standalone package serves dark UI, lists fonts/devices, outlines text, imports SVG, PDF, DXF and HP-GL at physical scale, outlines text in SVG, PDF and DXF, welds, traces raster images in one and two colors, and generates HP-GL. No hardware job submitted.')

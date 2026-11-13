@@ -9,3 +9,16 @@ body{font-size:14px}.topbar{background:#111111;border-bottom:1px solid #3b3a37;h
 @font-face{font-family:Workshop;src:url(/fonts/inter.woff2) format('woff2'),local('Segoe UI');font-weight:100 900;font-display:block}@font-face{font-family:'Plex Mono';src:url(/fonts/plex-mono-400.woff2) format('woff2');font-weight:400;font-display:block}@font-face{font-family:'Plex Mono';src:url(/fonts/plex-mono-500.woff2) format('woff2');font-weight:500 700;font-display:block}
 .eyebrow,.count,.small-muted,#saveState,input[type=number]{font-family:'Plex Mono',Consolas,monospace}.eyebrow{font-weight:500;letter-spacing:.5px}
 .brand{gap:14px;min-width:0;align-items:center}.brand img.appicon{width:32px;height:32px;border-radius:0}.brand img.wordmark{width:114px;height:34.0945px;border-radius:0}.topbar{border-bottom:1px solid rgba(255,90,0,.35)}
+
+/* Every input and every boxed clickable carries the orange edge (the owner, 2026-11-13: "I thought all the boxes, like inputs or clickables, had that orange outline"). A thin line at rest; hover and focus bring it to full strength. */
+:root{--edge:#ff5a00a6;--edge-full:#ff5a00}
+input,select,textarea,.right-panel select,.pair input,dialog input,dialog select,dialog textarea{border-color:var(--edge)}
+input:hover,select:hover,textarea:hover,input:focus,select:focus,textarea:focus,.pair input:hover,.pair input:focus,.right-panel select:hover{border-color:var(--edge-full)}
+input:disabled,select:disabled{border-color:#ff5a0040}
+button,button.quiet,button.secondary,.tool-grid button,.transform-buttons button,.preset-button,.toolbar-buttons .view-button,.header-actions .connection,.chip,.shape-options button,.device-card,.dialog-actions button{border-color:var(--edge)}
+button:hover,button.quiet:hover,.tool-grid button:hover,.transform-buttons button:hover,.preset-button:hover,.toolbar-buttons .view-button:hover,.header-actions .connection:hover,.chip:hover,.shape-options button:hover{border-color:var(--edge-full)}
+.import-card{border-color:var(--edge)}.import-card:hover{border-color:var(--edge-full)}
+.tool-set,.icon-row,.library-grid,.cal-grid{background:#a84210;border-color:var(--edge)}.library-grid button{box-shadow:1px 1px 0 #a84210}
+.project input,.project input:hover,.project input:focus{border-color:transparent}
+.object-row{border-color:transparent}.object-row.selected{border-color:var(--edge-full)}
+.library-grid{background:#1c1c1b;gap:0}.library-grid button{box-shadow:inset -1px -1px 0 #a84210}.library-grid p{background:transparent}

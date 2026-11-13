@@ -113,6 +113,7 @@ def import_svg(source, catalog=None):
                 raise ValueError('Expand markers, patterns, and linked effects into paths first.')
     svg = SVG.parse(io.StringIO(source), reify=True, ppi=96)
     paths = []
+    tinted = []
     stroke_notice = False
     finder, text_runs = None, 0
     for element in svg.elements():
@@ -120,7 +121,9 @@ def import_svg(source, catalog=None):
             if not str(element.text or '').strip() or _svg_hidden(element):
                 continue
             finder = finder or FontFinder(catalog)
-            paths.extend(_svg_text_paths(element, finder))
+            made = _svg_text_paths(element, finder)
+            paths.extend(made)
+            tinted.append((_svg_color(element), made))
             text_runs += 1
             if sum(len(x['points']) for x in paths) > MAX_POINTS:
                 raise ValueError('Artwork is too detailed. Simplify it first.')
@@ -130,11 +133,23 @@ def import_svg(source, catalog=None):
                 continue
             p = Path(element)
             p.reify()
-            paths.extend(flatten(p, 25.4/96))
+            made = flatten(p, 25.4/96)
+            paths.extend(made)
+            tinted.append((_svg_color(element), made))
             stroke_notice |= element.stroke.value is not None
             if sum(len(x['points']) for x in paths) > MAX_POINTS:
                 raise ValueError('Artwork is too detailed. Simplify it first.')
+    colors = list(dict.fromkeys(color for color, made in tinted if made))
+    x0, y0, _, _ = bounds(paths)
+    layers = []
+    if 2 <= len(colors) <= 12:
+        for color in colors:
+            own = [{'points': [list(q) for q in path['points']], 'closed': path['closed']} for c, made in tinted if c == color for path in made]
+            lx, ly, _, _ = bounds(own)
+            layers.append({**normalize(own), 'color': color, 'dx': round(lx-x0, 5), 'dy': round(ly-y0, 5)})
     result = normalize(paths)
+    if layers:
+        result['layers'] = layers
     result['warnings'] = ['Strokes become a single cut along their centerline. Expand strokes in the source file for thick outlines.'] if stroke_notice else []
     if text_runs:
         result['warnings'].append('Lettering was outlined with the installed fonts named in the file.')
@@ -337,6 +352,14 @@ class FontFinder:
         return out
 
 
+def _svg_color(element):
+    for paint in (getattr(element, 'fill', None), getattr(element, 'stroke', None)):
+        value = getattr(paint, 'hex', None) if paint is not None and getattr(paint, 'value', None) is not None else None
+        if value:
+            return value[:7].lower()
+    return '#000000'
+
+
 def _svg_hidden(element):
     values = element.values
     return (str(values.get('visibility', '')).lower() in ('hidden', 'collapse')
@@ -511,7 +534,7 @@ def _quantize(rgb, opaque, colors, skip_background):
     return labels, centers, background
 
 
-def validate_paths(paths):
+def validate_paths(paths, keep=()):
     if not isinstance(paths, list) or len(paths) > 10_000:
         raise ValueError('Invalid or excessive path count.')
     count = 0
@@ -536,7 +559,7 @@ def validate_paths(paths):
         if closed and result and math.dist(result[0], result[-1]) > 1e-7:
             result.append(result[0][:])
         if len(result) >= 2:
-            clean.append({'points': result, 'closed': closed})
+            clean.append({'points': result, 'closed': closed, **{key: path[key] for key in keep if key in path}})
     if not clean:
         raise ValueError('Add artwork before preparing a cut.')
     return clean

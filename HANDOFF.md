@@ -102,3 +102,64 @@ The owner: "branding and name is in. .peelriot is out." with his Figma file (key
 - Kept out by `.gitignore`: `research/vendor/` (GCC installers, 343 MB), `research/gcc-driver-unpacked/`, `research/*.pdf`, build output, the venv. The bundled `Manual_bengal_en.pdf` is in the repo because the app serves it at `/manual`; it is GCC's document, so take it out before the repo ever goes public.
 - The owner's name is out of `CLAUDE.md` and `HANDOFF.md` ("the owner"). Sweep for names, machine paths and keys was clean.
 - Verified: visibility PRIVATE, README renders through the GitHub API with all eight local images present.
+
+## 2026-11-13 — kuttr 0.3.0, the feature wave
+
+The owner: "now i want to blow kuttr out with feature mania." Built without a question round; the slate was my call.
+
+**State.** Source is 0.3.0. 79 tests pass. Every new tool was run by script in the sandboxed dev server (`kuttr-sandbox`, port 8768, data in `build\devdata`; his autosave was not touched). No hardware job was sent. Nothing is committed. See the end of this section for the build and frozen-check result.
+
+**Added.**
+- `bengal/ops.py` (pure): subtract / intersect / exclude, offset (outline, inset, line to stroke), break apart, simplify, hatch, bend. Endpoints `/api/boolean`, `/api/offset`, `/api/split`, `/api/simplify`, `/api/hatch`; `/api/text` takes `bend`.
+- Arrange: align ×6 and distribute ×2 (to the selection, or to the margin for one object), group / ungroup, lock, solo, show all, duplicate, copy / paste, send back / bring forward, rename, snapping with guide lines, Pack toward the origin corner.
+- Create: shape library with parameters (line, rectangle + radius, ellipse, polygon, star, heart, arrow, ring), lettering that reopens on double-click and bends along an arc with a live preview, paste a picture or SVG from the clipboard, several files per drop.
+- Production: weeding lines (`state.weedLines`, only through clear bands), registration marks for colour layers (the "Marks" chip), "Remember for this material" (`settings.json`), vinyl-length and time estimate in the readiness line and the cut dialog, job history (`history.jsonl`, History button), a shortcuts dialog.
+- Ctrl+D is now Duplicate; Copies stays on its button. The Weld button moved from the bar under the sheet to SHAPE TOOLS in the right panel.
+
+**Not verified.**
+- No screenshot: the app window was hidden and the pane would not draw. Layout was measured by script instead (nothing clipped at 1280 × 720; the right panel scrolls, 1124 px of content in a 414 px pane at that height).
+- Clipboard paste, the double-click handlers and a real pointer drag with snapping were not exercised by hand; `moveDrag` was called directly.
+- `tests/browser_check.py` and `tools/capture_readme.py` were updated for the new shape dialog but not run (Playwright is not in `.venv`). The README screenshots and timelapse predate this wave.
+- Weeding lines and registration marks have not been cut on vinyl.
+
+**Next candidates.** Pressure test strip (needs per-path `FS`, a send-path change, so his call), tiling for jobs longer than the sheet, QR codes, node editing, a pen tool, cut-order travel optimisation, the Figma mockup's layout.
+
+**Build.** `dist\kuttr\kuttr.exe` rebuilt 2026-11-13 12:19 from this source; `tests/frozen_check.py` PASS against it, now also covering offset, hatch, break apart, bent text, weeding lines, settings and history.
+
+
+## 2026-11-13 afternoon: kuttr 0.4.0, "do all the waves"
+
+The owner pasted another agent's list of 20 features and said: "start on and do all the waves.. fuck it." and "one other thing i would just like.. for me.. to add. is a big ole library of legit svgs, eps', dxf's pulled in from the internet.. not you sitting around for hours mathing it."
+
+**State.** Source is 0.4.0. 94 tests pass. Every new tool was run by script in the sandboxed dev server and the workspace and library dialog were seen in screenshots (`build/kuttr-0.4-workspace.jpg`, `build/kuttr-0.4-library.jpg`). No hardware job was sent. Nothing is committed. Build and frozen-check result: see the last line of this section.
+
+**Built, by the list's numbers.**
+- 1: in-app HP-GL viewer, output scale correction. 3: preflight, travel in the animation and the summary. 12: stored jobs, open / save .plt / send again from a path. 14: four cut orders.
+- 10: panels. 11: a box per object. 15: overcut, passes, perforation, bridges (also 16), preflight warnings for small pieces and sharp corners.
+- 4, 5, 13: per-object pressure and speed, the test matrix with "click the best", the 100 mm size check, the detail test, presets that also hold passes and overcut, four more materials with starting points for the matrix.
+- 9: raster true-shape nesting, remnants. 17: names from a list or CSV, QR codes. 19: vinyl, cost and blade metres in History. 20: watch folder, `--convert`.
+- 2: the Console dialog. 6: SVG colour layers, EPS through Ghostscript when present. 7: point editing, close paths. 8: point count in the trace dialog. 18: sheet-sized print SVG.
+- The library: 18,533 SVGs in seven packs (game-icons CC BY 3.0, Material Design Icons Apache-2.0, Font Awesome Free solid CC BY 4.0, Bootstrap MIT, Phosphor fill MIT, Tabler filled MIT, Maki CC0), 9.6 MB, each zip holding the publisher's licence.
+
+**My calls, to confirm or reverse.**
+- New jobs use the "nearest piece next" order instead of smallest-first. Holes still cut before their surrounds. The cut dialog has the selector.
+- The starting pressures for the new materials (removable 70, HTV 85, reflective 140, laminate 130, cardstock 200, stencil 180 g) are general practice, not measured on this cutter. They only prefill the test matrix and a hint; nothing applies them to a job.
+- Library is SVG only. I did not find EPS or DXF collections with licences as clear as these.
+- segno 1.6.6 was installed into `.venv` for QR codes and pinned in `requirements.txt`.
+
+**Not built, on purpose.** Serial / parallel output; software blade-offset compensation; a Bezier editor (paths are flattened at import; point editing works on the points); non-destructive weld; centerline tracing; barcodes; true optical print-and-cut; a queue with reordering; a plugin API; any console button that needs a machine command.
+
+**Not verified.**
+- Nothing new has been cut: per-path FS/VS switching mid-job, passes, overcut, the size correction, panels, bridges and weeding boxes are tested as HP-GL text only. The first test matrix on scrap is the real check that this firmware takes `FS` between paths.
+- EPS import has never run: Ghostscript is not installed here.
+- Real pointer use (dragging points, double-click to add or remove) was driven through the functions, not the mouse.
+- `tests/browser_check.py` and `tools/capture_readme.py` were not run. README media predates 0.3.0.
+- The right panel is long: about 1440 px of controls in a 560 px pane at 1440 × 900.
+
+**Build.** dist/kuttr/kuttr.exe rebuilt 2026-11-13 13:50 from this source with the seven library packs inside; tests/frozen_check.py PASS against it, now also covering the library index and a library file, QR, nesting, and a job with travel order, two passes, overcut, duplicate removal and preflight.
+
+**Orange edges (same day, after his screenshot).** His words: "I THOUGHT ALL the boxes, like inputs or clickables, had that orange outline?" In every committed version the orange edge appeared only on hover, focus and selection; at rest inputs were grey. Now every input and every boxed control has it at rest (`--edge`, 65 percent orange; full on hover and focus), appended to `web/dark.css`. Borderless controls (toolbar icons, the bar under the sheet, the three links under Preview) are unchanged. Seen in `build/kuttr-orange-edges.jpg`. The exe was open at the time, so dist is NOT rebuilt with this yet.
+
+**My artwork (same day).** His words: "if there is no way to add new elements to the library cook that in as well. i have some stuff local somewhere i'd like to add." There was no way; now the Library has a "My artwork" pack kept in the kuttr data folder under `library`: Add files, Add a folder (with its subfolders), drop files on the open window, Save the selection, Open my folder, and an x on each of his tiles. SVGs are kept as they are after passing the importer; PDF, AI, EPS, DXF and PLT are stored as the cut paths they import to. Pictures are refused with the way round it (trace, then save the selection). 95 tests; run by script in the sandbox and seen in `build/kuttr-my-artwork.jpg`. Not exercised: the real file and folder pickers (the script called the same function the pickers call). dist is NOT rebuilt with this or the orange edges: kuttr.exe was open.
+
+**Rebuilt 2026-11-13 (afternoon, second build).** dist/kuttr/kuttr.exe now carries the orange edges and My artwork; tests/frozen_check.py PASS against it.

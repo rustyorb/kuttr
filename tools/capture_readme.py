@@ -67,6 +67,7 @@ try:
         # 3. a shape, repeated
         page.locator('#addShape').click(); beat(0.5)
         page.locator('[data-shape="star"]').click(); beat(0.5)
+        page.locator('#createShape').click(); beat(0.5)
         field('#objectWidth', 30); field('#objectX', 40); field('#objectY', 240); beat(0.4)
         page.locator('#repeat').click(); beat(0.8)
         shot('copies.png')

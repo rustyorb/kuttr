@@ -7,3 +7,4 @@ pymupdf==2.1
 ezdxf==1.4.5
 pywebview==6.2.1
 pyserial==3.5
+segno==1.6.6

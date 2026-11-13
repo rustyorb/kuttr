@@ -16,6 +16,7 @@ research/gcc-signcut.xml
 *.zip
 *.lnk
 research/vendor/
+library/
 research/gcc-driver-unpacked/
 research/*.pdf
 .claude/settings.local.json
