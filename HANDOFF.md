@@ -211,3 +211,5 @@ The owner picked "Yes, single-line fonts" after the Sharpie mode.
 **Limits.** Plain English letters, digits and punctuation only (ASCII 32 to 126); accented letters are refused by name. No kerning beyond each glyph's own left and right edge. A "bold" face at small sizes with a wide tip will blob; at large sizes with a fine tip the two strokes show as separate lines.
 
 **Not verified.** Nothing drawn on paper. The dialog was driven by script, not by hand.
+
+**Same day, 13:20: "HOW DO I CHANGE TO SHARPIE MODE??" then a screenshot and "MATERIALS?"** His right panel was scrolled past THE MATERIAL, so the dropdown was out of sight. Fix: the material label over the sheet (top left of the canvas) is now boxed in orange with a chevron and opens the material list where it stands; picking there also scrolls the right panel back to the top so the Sharpie controls show. Switching to the pen while a vinyl pressure above 60 g is still set now says so. The ink colour swatch is a small square, not a full-width bar. Checked in the sandbox by script and screenshot. dist is NOT rebuilt with this: kuttr.exe was open (PID 14952, started 13:09).
