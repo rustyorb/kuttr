@@ -1,6 +1,7 @@
 """Conservative HP-GL generator. No machine writes occur in this module."""
 import math
 from .geometry import bounds, validate_paths
+from .pen import ink
 
 UNITS_PER_MM = 40  # Bengal manual Appendix A-I: 0.025 mm software resolution.
 ORDERS = ('inside', 'travel', 'bands', 'listed')
@@ -278,8 +279,15 @@ def prepare_job(data):
     order = data.get('order') or 'inside'
     if order not in ORDERS:
         raise ValueError('Unknown cut order.')
-    paths = validate_paths(data.get('paths', []), keep=('pressure', 'speed', 'passes'))
+    pen = data.get('pen')
+    if mode != 'cut':
+        pen = None
+    elif pen is not None and not isinstance(pen, dict):
+        raise ValueError('Invalid pen settings.')
+    paths = validate_paths(data.get('paths', []), keep=('pressure', 'speed', 'passes', 'piece'))
     for path in paths:
+        if 'piece' in path and (pen is None or not isinstance(path['piece'], int) or isinstance(path['piece'], bool)):
+            path.pop('piece')
         for key, name, low, high in (('pressure', 'Blade pressure', 10, 400), ('speed', 'Cutting speed', 10, 420), ('passes', 'Passes', 1, 5)):
             if path.get(key) in (None, ''):
                 path.pop(key, None)
@@ -294,6 +302,11 @@ def prepare_job(data):
     if x0 < margin-1e-5 or y0 < margin-1e-5 or x1 > width-margin+1e-5 or y1 > height-margin+1e-5:
         raise ValueError('Artwork extends outside the usable vinyl. Move or resize it inside the dashed margin.')
     checks = preflight(paths, duplicates) if data.get('preflight') else []
+    if pen is not None:
+        # Sharpie / pen: fill and inset for the tip happen here, after the bounds
+        # check (they only ever move ink inwards) and before ordering.
+        paths, notes = ink(paths, pen.get('tip', 1), pen.get('fill', ''))
+        checks.extend(notes)
     if mode == 'frame':
         paths = [{'points': [[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]], 'closed': True}]
     elif data.get('weedBoxes'):
@@ -315,11 +328,11 @@ def prepare_job(data):
     hpgl, cut_length, travel = emit(paths, cfg)
     top = min(p[1] for path in paths for p in path['points'])
     return {'hpgl': hpgl, 'paths': paths, 'width': round(x1-x0,2), 'height': round(y1-y0,2),
-            'pathCount': len(paths), 'openPaths': sum(not p['closed'] and not p.get('weed') for p in paths),
+            'pathCount': len(paths), 'openPaths': sum(not p['closed'] and not p.get('weed') and not p.get('ink') for p in paths),
             'weedLines': sum(bool(p.get('weed')) and not p.get('box') for p in paths),
             'cutLength': cut_length, 'travelLength': travel, 'bytes': len(hpgl), 'mode': mode,
             'pressure': cfg['pressure'], 'speed': cfg['speed'], 'passes': passes, 'overcut': overcut, 'order': order,
-            'checks': checks, 'duplicates': duplicates, 'vinyl': math.ceil(height-top), 'settings': cfg}
+            'checks': checks, 'duplicates': duplicates, 'pen': {'tip': float(pen.get('tip', 1)), 'fill': pen.get('fill', '')} if pen is not None else None, 'vinyl': math.ceil(height-top), 'settings': cfg}
 
 
 def resume_job(record, start):

@@ -185,3 +185,15 @@ Build nothing for this before the result: each case needs a different change.
 - The right panel is long; nobody has complained yet.
 
 **A trap for the next session on this PC.** Anything run from the assistant's shell that writes under `%LOCALAPPDATA%` lands in a shadow copy, and a shadowed file hides the real one. `kuttr.log` there is the shell's own (frozen checks), not the app's. Files only the real app wrote (`history.jsonl`, `jobs/`, `autosave.json`) do show through. Use Get-Printer / Get-PrintJob / Get-PnpDevice, or those real-only files, as evidence of what his app did.
+
+## 2026-11-16 — Sharpie mode
+
+The owner: "IMPLEMENT A SHARPIE INSTEAD OF CUTTER ADDON". Built without a question round on top of the existing `pen` material.
+
+**State.** 106 tests pass. `dist/kuttr/kuttr.exe` rebuilt from this source; `tests/frozen_check.py` PASS. Run by script in the sandbox (`kuttr-sandbox`); his autosave untouched. No hardware job sent.
+
+**Added.** Material "Draw with Sharpie / pen" shows Tip width (mm), Ink (Outline only / Fill solid / Fill + crisp edge) and an on-screen ink colour. `bengal/pen.py` fills each object with overlapping back-and-forth strokes kept half a tip inside the edge and chains them pen-down (a 60 mm square ring: 2 pen lifts, not 38). Cut lines view shows ink on paper at tip width; the cut dialog previews the real strokes and says to set Offset 0.000 on the panel. Proof image: `build/kuttr-sharpie-modes.png`.
+
+**Not verified.** Nothing drawn on paper yet. Tip widths (Fine about 1.0, Ultra Fine about 0.5 mm) are nominal; he should measure a drawn line. Whether `FS` does anything is still the open question from 11-13, so the light-pressure advice depends on it. Holding a Sharpie in the BN-60 carriage needs an adapter; none is designed here.
+
+**Next candidates.** Single-stroke (Hershey) fonts so lettering draws as one line instead of an outline; a pen-holder offset if his adapter puts the tip off the blade axis; multi-colour pen jobs that pause for a pen change per colour layer.
