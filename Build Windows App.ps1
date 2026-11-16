@@ -6,7 +6,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Icon preparation failed.' }
 # PyInstaller logs to stderr. Under PowerShell 5.1 with captured output those lines become error records,
 # so do not stop on them here; the exit code below is the real verdict.
 $ErrorActionPreference = 'Continue'
-& '.\.venv\Scripts\python.exe' -m PyInstaller --noconfirm --windowed --name 'kuttr' --icon assets/kuttr.ico --add-data 'web;web' --add-data 'Manual_bengal_en.pdf;.' --collect-all webview --collect-submodules fontTools --collect-all pymupdf --collect-all ezdxf --hidden-import cv2 --hidden-import shapely --hidden-import segno --add-data 'library;library' app.py
+& '.\.venv\Scripts\python.exe' -m PyInstaller --noconfirm --windowed --name 'kuttr' --icon assets/kuttr.ico --add-data 'web;web' --add-data 'Manual_bengal_en.pdf;.' --collect-all webview --collect-submodules fontTools --collect-all pymupdf --collect-all ezdxf --hidden-import cv2 --hidden-import shapely --hidden-import segno --add-data 'library;library' --add-data 'bengal/linefonts;bengal/linefonts' app.py
 $ErrorActionPreference = 'Stop'
 if ($LASTEXITCODE -ne 0) { throw 'Windows packaging failed.' }
 $shortcutShell = New-Object -ComObject WScript.Shell

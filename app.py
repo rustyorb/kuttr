@@ -22,7 +22,7 @@ from urllib.parse import unquote, urlparse
 from bengal.geometry import import_svg, font_catalog, text_artwork, trace_image, validate_paths, weld
 from bengal.formats import import_vector
 from bengal.cutting import prepare_job, resume_job
-from bengal import nest as nesting, ops
+from bengal import nest as nesting, ops, strokefont
 from bengal.devices import discover, repair_queue, send_raw
 
 ROOT = Path(__file__).resolve().parent
@@ -327,7 +327,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == '/api/fonts':
                 if FONTS is None:
                     FONTS = font_catalog()
-                return self.respond([{'id':f['id'], 'name':f['name']} for f in FONTS])
+                return self.respond(strokefont.catalog()+[{'id':f['id'], 'name':f['name']} for f in FONTS])
             if path == '/api/settings':
                 return self.respond(read_settings())
             if path == '/api/history':
@@ -378,10 +378,13 @@ class Handler(BaseHTTPRequestHandler):
                 global FONTS
                 if FONTS is None:
                     FONTS = font_catalog()
-                font = next((f for f in FONTS if f['id'] == str(data['font'])), None)
-                if font is None:
-                    raise ValueError('Choose an installed font.')
-                result = text_artwork(data['text'], font['path'], float(data.get('height',30)), float(data.get('spacing',0)))
+                if str(data['font']).startswith(strokefont.PREFIX):
+                    result = strokefont.line_text(data['text'], data['font'], float(data.get('height',30)), float(data.get('spacing',0)))
+                else:
+                    font = next((f for f in FONTS if f['id'] == str(data['font'])), None)
+                    if font is None:
+                        raise ValueError('Choose an installed font.')
+                    result = text_artwork(data['text'], font['path'], float(data.get('height',30)), float(data.get('spacing',0)))
                 if data.get('bend'):
                     result = {**ops.bend(result['paths'], data['bend']), 'warnings': []}
                 return self.respond(result)

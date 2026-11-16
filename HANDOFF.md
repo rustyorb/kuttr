@@ -197,3 +197,17 @@ The owner: "IMPLEMENT A SHARPIE INSTEAD OF CUTTER ADDON". Built without a questi
 **Not verified.** Nothing drawn on paper yet. Tip widths (Fine about 1.0, Ultra Fine about 0.5 mm) are nominal; he should measure a drawn line. Whether `FS` does anything is still the open question from 11-13, so the light-pressure advice depends on it. Holding a Sharpie in the BN-60 carriage needs an adapter; none is designed here.
 
 **Next candidates.** Single-stroke (Hershey) fonts so lettering draws as one line instead of an outline; a pen-holder offset if his adapter puts the tip off the blade axis; multi-colour pen jobs that pause for a pen change per colour layer.
+
+## 2026-11-16 (later) — single-line fonts
+
+The owner picked "Yes, single-line fonts" after the Sharpie mode.
+
+**State.** 115 tests pass. `dist/kuttr/kuttr.exe` rebuilt from this source with the font files inside; `tests/frozen_check.py` PASS, now also covering the eleven single-line faces, a line of single-line text and a filled pen job. Run by script in the sandbox. No hardware job sent.
+
+**Added.** Eleven Hershey stroke faces (Sans, Sans bold, Times, Times italic, Times bold, Script, Script bold, Cursive, three Gothics) at the top of the Typeface list under "Single line". On the pen material new lettering starts in Single line · Sans. Letters are open paths, so "Fill solid" leaves them as drawn lines while outline artwork beside them is filled. Height, letter spacing, new lines and Bend work as for outline fonts. Sample sheet: `build/kuttr-single-line-fonts.png`.
+
+**My calls.** Fonts fetched from `kamalmostafa/hershey-fonts` with `gh` (SearXNG was down: network error), committed with their licence since they total about 70 KB. Roman simplex / duplex left out as near-copies of Sans. "duplex" faces are named "bold": two close parallel strokes that a Sharpie merges into one heavy line.
+
+**Limits.** Plain English letters, digits and punctuation only (ASCII 32 to 126); accented letters are refused by name. No kerning beyond each glyph's own left and right edge. A "bold" face at small sizes with a wide tip will blob; at large sizes with a fine tip the two strokes show as separate lines.
+
+**Not verified.** Nothing drawn on paper. The dialog was driven by script, not by hand.

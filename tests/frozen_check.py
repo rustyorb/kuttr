@@ -56,6 +56,10 @@ try:
     assert abs(api('offset',{'groups':[paths],'distance':2,'join':'mitre'})['width']-44)<.01
     assert api('hatch',{'groups':[paths],'spacing':2,'angle':30})['paths'] and len(api('split',{'paths':paths+[{'points':[[70,70],[80,70],[80,80]],'closed':True}]})['objects'])==2
     assert api('text',{'text':'kuttr','font':font['id'],'height':30,'bend':120})['height']>31
+    # Single-line pen fonts are data files beside the package: the frozen app must find them.
+    assert sum(1 for f in fonts if f.get('line'))==11
+    line=api('text',{'text':'kuttr','font':'line:futural','height':30});assert abs(line['height']-30)<.01 and not any(p['closed'] for p in line['paths'])
+    inked=api('prepare',{'paths':[{**p,'piece':0} for p in paths],'width':100,'height':100,'pen':{'tip':1,'fill':'fill'}});assert inked['pen']['fill']=='fill' and any(p.get('ink') for p in inked['paths'])
     assert api('prepare',{'paths':paths+[{**p,'points':[[x,y+40] for x,y in p['points']]} for p in paths],'width':100,'height':100,'weedBox':True,'weedLines':'h'})['weedLines']==1
     assert api('settings')=={'presets':{}} or 'presets' in api('settings')
     assert isinstance(api('history'),list)
